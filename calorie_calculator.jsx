@@ -164,18 +164,24 @@ export default function CalorieCalculator() {
 
           {/* Gender */}
           <div style={{ display: "flex", gap: 10, marginBottom: 16 }}>
-            {["male", "female"].map((g) => (
-              <button key={g} onClick={() => set("gender", g)} style={{
-                flex: 1, padding: "10px 0", borderRadius: 10, border: "1.5px solid",
-                borderColor: form.gender === g ? "#38bdf8" : "#334155",
-                background: form.gender === g ? "rgba(56,189,248,0.1)" : "transparent",
-                color: form.gender === g ? "#38bdf8" : "#64748b",
-                fontWeight: 700, fontSize: 14, cursor: "pointer", fontFamily: "'DM Sans', sans-serif",
-                transition: "all 0.2s",
-              }}>
-                {g === "male" ? "♂ Male" : "♀ Female"}
-              </button>
-            ))}
+            {["male", "female"].map((g) => {
+              const isSelected = form.gender === g;
+              const isFemale = g === "female";
+              const selectedColor = isFemale ? "#ec4899" : "#38bdf8";
+              const selectedBg = isFemale ? "rgba(236,72,153,0.1)" : "rgba(56,189,248,0.1)";
+              return (
+                <button key={g} onClick={() => set("gender", g)} style={{
+                  flex: 1, padding: "10px 0", borderRadius: 10, border: "1.5px solid",
+                  borderColor: isSelected ? selectedColor : "#334155",
+                  background: isSelected ? selectedBg : "transparent",
+                  color: isSelected ? selectedColor : "#64748b",
+                  fontWeight: 700, fontSize: 14, cursor: "pointer", fontFamily: "'DM Sans', sans-serif",
+                  transition: "all 0.2s",
+                }}>
+                  {g === "male" ? "♂ Male" : "♀ Female"}
+                </button>
+              );
+            })}
           </div>
 
           {/* Inputs */}
